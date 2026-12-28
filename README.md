@@ -1,20 +1,10 @@
 # solana-tx-parse
 
-**Solana transaction parser: any transaction signature, in words.** Give it a signature and get back who paid, what it cost (base and priority fee), whether it failed and why, which programs ran, whose balances moved, the SOL and SPL transfers, and the swaps. Works for legacy, v0 (address lookup tables) and v1 transactions. Zero dependencies.
+Turns a Solana transaction signature (or raw `getTransaction` payload) into readable fees, compute budget settings, failure reasons, invoked programs, SOL/SPL transfers, balance changes, and detected swaps. Supports legacy, v0 (address lookup tables), and v1 transactions with zero runtime dependencies.
 
-![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
-![node: 20+](https://img.shields.io/badge/node-20%2B-blue)
 [![license: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/grokbot)
-[![GitHub stars](https://img.shields.io/github/stars/blixvip/solana-tx-parse?style=social)](https://github.com/blixvip/solana-tx-parse/stargazers)
-
-<a href="https://blixvip.com"><img src="assets/blix-hero.jpg" width="100%" alt="BLIX: AI-powered Solana memecoin terminal. Trade memes first."></a>
-
-**[Start trading at blixvip.com →](https://blixvip.com)** &nbsp;·&nbsp; [Docs and guides](https://blixvip.github.io/solana-tx-parse/) &nbsp;·&nbsp; [Public API](https://blixvip.com/api) &nbsp;·&nbsp; [MCP server](https://blixvip.com/mcp) &nbsp;·&nbsp; [Discord](https://discord.gg/grokbot)
-
-Built by the team behind **[Blix](https://blixvip.com)**, a Solana memecoin terminal that reads a lot of transactions; this is the small, open part that turns one into a summary.
-
-If solana-tx-parse saves you time, **[give it a ⭐](https://github.com/blixvip/solana-tx-parse)**. It helps other Solana developers find it.
+![node: 20+](https://img.shields.io/badge/node-20%2B-blue)
+![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ## The problem
 
@@ -167,41 +157,17 @@ Errors are `InvalidInputError`, `RpcError` (with `code`: the JSON-RPC code or HT
 
 ## Contributing
 
-Bug reports with a signature are the most useful thing you can send: the fix and a new fixture follow from it. See [CONTRIBUTING.md](CONTRIBUTING.md), and come and talk in the [Discord](https://discord.gg/grokbot).
+Bug reports with a mainnet signature are the fastest way to improve the parser—most fixes turn directly into a new fixture in `test/fixtures`. Run `npm test` offline, or `LIVE=1 npm test` to verify against live RPC. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-`npm test` runs everything offline against real mainnet transactions in `test/fixtures`. `LIVE=1 npm test` also re-fetches two of them from the public RPC and checks the results match.
+## Related packages
 
-## Good first issues
+- [solana-rpc-pool](https://github.com/blixvip/solana-rpc-pool) — spread `getTransaction` calls across multiple RPC keys with rate limits and failover
+- [solana-token-meta](https://github.com/blixvip/solana-token-meta) — mint authorities, Metaplex metadata, and Token-2022 extensions
+- [solana-priority-fee](https://github.com/blixvip/solana-priority-fee) — estimate priority fees scoped to writable accounts
+- [solana-readonly-mcp](https://github.com/blixvip/solana-readonly-mcp) — read-only Solana MCP server for AI clients
+- [solana-swap-parser](https://github.com/blixvip/solana-swap-parser) — venue-specific DEX swap decoding
 
-New to the project? These are small, self-contained tasks, each with why, what to do, where, and when it is done:
-
-- [#1 Label the pump.fun fee program](https://github.com/blixvip/solana-tx-parse/issues/1)
-- [#3 Add mint, burn and close to `transfers`](https://github.com/blixvip/solana-tx-parse/issues/3)
-- [#5 Token-2022 transfer fees: fixture and `transferCheckedWithFee` support](https://github.com/blixvip/solana-tx-parse/issues/5)
-- [#7 CLI exits with code 127 on Windows after a network error](https://github.com/blixvip/solana-tx-parse/issues/7)
-- [#8 CLI: `--rpc` with no value silently uses the public RPC](https://github.com/blixvip/solana-tx-parse/issues/8)
-- [#9 CLI: accept several signatures](https://github.com/blixvip/solana-tx-parse/issues/9)
-- [#10 Label more DEX and launchpad programs](https://github.com/blixvip/solana-tx-parse/issues/10)
-
-All of them: [good first issue](https://github.com/blixvip/solana-tx-parse/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · bigger pieces and integration examples: [help wanted](https://github.com/blixvip/solana-tx-parse/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) · everything by area: the [Roadmap](https://github.com/blixvip/solana-tx-parse/issues/14) · questions and ideas: [Discussions](https://github.com/blixvip/solana-tx-parse/discussions/15). Comment "I'll take this" on an issue before you start.
-
-## Related projects
-
-| | |
-|---|---|
-| [solana-rpc-pool](https://github.com/blixvip/solana-rpc-pool) | Spread `getTransaction` calls over several RPC keys under their rate limits; hand the results to `parseFetchedTransaction`. |
-| [solana-ws-keepalive](https://github.com/blixvip/solana-ws-keepalive) | Subscriptions that reconnect on their own; `logsSubscribe` gives you signatures to parse. |
-| [pump-curve](https://github.com/blixvip/pump-curve) | The state of a pump.fun bonding curve, for the coins you see in parsed pump.fun buys. |
-| [sol-holders](https://github.com/blixvip/sol-holders) | Top holders of a token by wallet. |
-| [solana-swap-parser](https://github.com/blixvip/solana-swap-parser) | Per-DEX swap decoding (price, venue) when you need more than balance deltas. |
-| [solana-token-meta](https://github.com/blixvip/solana-token-meta) | Name, symbol and authorities for the mints that show up in a parsed transaction. |
-| [solana-priority-fee](https://github.com/blixvip/solana-priority-fee) | What to bid next time, from the same RPC. |
-
-## Contributors
-
-Every merged pull request is credited in the release notes. Pick a [good first issue](https://github.com/blixvip/solana-tx-parse/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or say hi in the [Discord](https://discord.gg/grokbot).
-
-<a href="https://github.com/blixvip/solana-tx-parse/graphs/contributors"><img src="https://contrib.rocks/image?repo=blixvip/solana-tx-parse" alt="Contributors to solana-tx-parse"></a>
+Extracted from [Blix](https://blixvip.com/trade/). Runs directly against your own RPC with no external service dependencies.
 
 ## License
 
