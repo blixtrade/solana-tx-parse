@@ -28,7 +28,7 @@ if (signatures.length === 1) {
     console.log(json ? JSON.stringify(p, null, 2) : formatSummary(p));
   } catch (e) {
     console.error(`${e.name}: ${e.message}`);
-    process.exit(1);
+    process.exitCode = 1;
   }
 } else {
   const results = await parseTransactions(signatures, { rpcUrl, includeLogs: logs, concurrency: 1, delayMs: 500 });
@@ -39,5 +39,5 @@ if (signatures.length === 1) {
     if (ok.length) console.log(ok.map((r) => formatSummary(r.tx)).join("\n\n"));
   }
   for (const r of results.filter((x) => !x.ok)) console.error(`${r.signature}: ${r.error.name}: ${r.error.message}`);
-  if (results.some((r) => !r.ok)) process.exit(1);
+  if (results.some((r) => !r.ok)) process.exitCode = 1;
 }
