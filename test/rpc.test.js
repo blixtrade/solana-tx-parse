@@ -93,6 +93,16 @@ test("the CLI prints help offline and refuses a bad signature", () => {
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /InvalidInputError: not a transaction signature/);
 });
+test("the CLI exits 1, not 127, on a network error (#7)", () => {
+  const cli = fileURLToPath(new URL("../bin/cli.js", import.meta.url));
+  const marker = "unexpected forced exit after fetch";
+  const init = `const original = process.exit; process.exit = function (code) { console.error(${JSON.stringify(marker)}); return original.call(process, code); };`;
+  const r = spawnSync(process.execPath, ["--import", "data:text/javascript," + encodeURIComponent(init), cli, "2".repeat(88), "--rpc", "http://127.0.0.1:9"], { encoding: "utf8", timeout: 10000 });
+  assert.equal(r.error, undefined);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /RpcError/);
+  assert.ok(!r.stderr.includes(marker), r.stderr);
+});
 const cliPath = fileURLToPath(new URL("../bin/cli.js", import.meta.url));
 test("cli with several signatures reports each one in order, keeps going and exits 1", () => {
   const sig1 = "2".repeat(88), sig2 = "3".repeat(88);
