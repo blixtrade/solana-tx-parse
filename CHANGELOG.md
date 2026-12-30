@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- Decode System `transferWithSeed` from raw `json` encoding so it appears in `transfers`, matching the `jsonParsed` entry (#17).
+
 ## [1.0.2] - 2026-11-17
 
 ### Fixed
