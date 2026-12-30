@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Fixed
+
+- CLI sets `process.exitCode = 1` after a network error instead of calling `process.exit(1)` while fetch sockets are closing, which crashed on Windows with exit code 127 (#7).
+
 ## [1.0.2] - 2026-11-17
 
 ### Fixed
