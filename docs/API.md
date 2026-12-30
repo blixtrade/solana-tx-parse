@@ -114,7 +114,10 @@ Each ID was checked on 2026-11-17 against the project's own source or documentat
 solana-tx-parse <signature>          readable summary
 solana-tx-parse <signature> --json   the full parsed result
 solana-tx-parse <signature> --logs   include the program logs (with --json)
---rpc <url> or SOLANA_RPC_URL        the RPC to use; --rpc requires an HTTP(S) URL
+solana-tx-parse <sig1> <sig2> ...    several signatures, one at a time; --json prints an array
+--rpc <url> or SOLANA_RPC_URL        the RPC to use
 ```
 
-Exit code 0 on success, 1 on any error (printed as `<ErrorName>: <message>` on stderr).
+An explicit `--rpc` requires an HTTP or HTTPS URL. A missing or invalid URL prints an error on stderr and exits with code 1 before processing any signatures.
+
+Exit code 0 on success, 1 on any transaction error (printed as `<ErrorName>: <message>` on stderr). With several signatures, a failing one is printed as `<signature>: <ErrorName>: <message>` on stderr, the others still run, and the exit code is 1 if any failed.
