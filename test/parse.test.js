@@ -197,3 +197,31 @@ test("arbitrage through Jupiter: the heuristic reports the net, which is honest 
   assert.equal(p.computeBudget.unitLimit, 750000);
   assert.equal(p.fee.priorityLamports, 0);
 });
+
+test("raw transferWithSeed matches the jsonParsed entry (#17)", () => {
+  // Hand-built from the sol-transfer fixture, as the issue allows: same
+  // instruction in both encodings. Raw data is discriminator 11, lamports,
+  // a 4-byte seed and a zero owner key, base58-encoded.
+  const from = "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS";
+  const base = "11111111111111111111111111111111";
+  const to = "Cdk8fCWA94P8chS1sLwYBFDMDKLBhdg9KAx39nKRdz3u";
+  const rawTx = load("sol-transfer");
+  rawTx.transaction.message.instructions[0] = {
+    accounts: [from, base, to],
+    data: "JH7u11cXqFoAqkoUfmWL1j9ZJYZcmWH6yjGPn2pvvqUkeUypqbxVbxrZDcdzp2otHMxLPcpDx5zF",
+    programId: "11111111111111111111111111111111",
+    stackHeight: 1,
+  };
+  const parsedTx = load("sol-transfer");
+  parsedTx.transaction.message.instructions[0] = {
+    parsed: { info: { source: from, destination: to, lamports: 275545307 }, type: "transferWithSeed" },
+    program: "system",
+    programId: "11111111111111111111111111111111",
+    stackHeight: 1,
+  };
+  const raw = parseFetchedTransaction(rawTx).transfers;
+  const parsed = parseFetchedTransaction(parsedTx).transfers;
+  assert.equal(raw.length, 1);
+  assert.deepEqual([raw[0].from, raw[0].to, raw[0].raw, raw[0].authority], [from, to, "275545307", from]);
+  assert.deepEqual(raw, parsed);
+});
