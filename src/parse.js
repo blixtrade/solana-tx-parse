@@ -265,24 +265,36 @@ function transfers(instructions, tokenAccounts, labels) {
       continue;
     }
     if (ix.programId === TOKEN_PROGRAM || ix.programId === TOKEN_2022_PROGRAM) {
-      let source, destination, raw = null, mint = null, decimals = null, authority = null;
+      let source, destination, raw = null, feeRaw = null, mint = null, decimals = null, authority = null;
       if (ix.parsed && ix.parsed.type === "transfer") {
         const i = ix.parsed.info || {};
         ({ source, destination } = i); raw = i.amount ?? i.tokenAmount?.amount; authority = i.authority || i.multisigAuthority || null;
-      } else if (ix.parsed && ix.parsed.type === "transferChecked") {
+      } else if (ix.parsed?.type === "transferChecked" ||
+                 (ix.programId === TOKEN_2022_PROGRAM && ix.parsed?.type === "transferCheckedWithFee")) {
         const i = ix.parsed.info || {};
         ({ source, destination, mint } = i); raw = i.tokenAmount?.amount; decimals = i.tokenAmount?.decimals ?? null; authority = i.authority || i.multisigAuthority || null;
+        if (ix.parsed.type === "transferCheckedWithFee") feeRaw = i.feeAmount?.amount ?? null;
       } else if (!ix.parsed) {
         const b = dataBytes(ix);
         if (b && b[0] === 3 && b.length >= 9) { raw = readUintLE(b, 1, 8); [source, destination, authority] = ix.accounts; }
         else if (b && b[0] === 12 && b.length >= 10) { raw = readUintLE(b, 1, 8); decimals = b[9]; [source, mint, destination, authority] = ix.accounts; }
+        else if (ix.programId === TOKEN_2022_PROGRAM && b?.length === 19 && b[0] === 26 && b[1] === 1) {
+          // TransferFeeExtension / TransferCheckedWithFee: amount (u64), decimals (u8), fee (u64).
+          raw = readUintLE(b, 2, 8); decimals = b[10]; feeRaw = readUintLE(b, 11, 8);
+          [source, mint, destination, authority] = ix.accounts;
+        }
       }
       if (source && destination && raw != null) {
         const s = tokenSide(source), d = tokenSide(destination);
         mint = mint || s?.mint || d?.mint || null;
         decimals = decimals ?? s?.decimals ?? d?.decimals ?? null;
         const r = BigInt(raw);
-        out.push({ ...base, kind: "token", from: source, to: destination, fromOwner: s?.owner ?? authority ?? null, toOwner: d?.owner ?? null, mint, decimals, amount: decimals == null ? null : ui(r, decimals), raw: r.toString(), authority });
+        const transfer = { ...base, kind: "token", from: source, to: destination, fromOwner: s?.owner ?? authority ?? null, toOwner: d?.owner ?? null, mint, decimals, amount: decimals == null ? null : ui(r, decimals), raw: r.toString(), authority };
+        if (feeRaw != null) {
+          transfer.feeRaw = String(feeRaw);
+          transfer.fee = decimals == null ? null : ui(BigInt(feeRaw), decimals);
+        }
+        out.push(transfer);
       }
     }
   }

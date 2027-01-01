@@ -57,6 +57,7 @@ test("SPL transfer: transferChecked decoded, token changes grouped by owner and 
   assert.equal(p.transfers.length, 1);
   const t = p.transfers[0];
   assert.deepEqual([t.kind, t.mint, t.decimals, t.amount, t.raw], ["token", USDC, 6, 37.742077, "37742077"]);
+  assert.ok(!("fee" in t) && !("feeRaw" in t));
   assert.equal(t.fromOwner, "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS");
   assert.equal(t.toOwner, "3vKWT4RcdQUx63gfU6dyTGf1fDpoJrQ8PSuHUbF2AxbM");
   const byOwner = Object.fromEntries(p.tokenChanges.map((c) => [c.owner, c]));
@@ -65,6 +66,24 @@ test("SPL transfer: transferChecked decoded, token changes grouped by owner and 
   assert.equal(byOwner[t.toOwner].pre, 0.297579);
   assert.equal(byOwner[t.toOwner].post, 38.039656);
   assert.deepEqual(p.swaps, [], "one owner down, another up: not a swap");
+});
+
+test("Token-2022 transferCheckedWithFee: the recipient gets the gross amount less the withheld fee", () => {
+  // Finalized mainnet slot 409259683, mint CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo.
+  const tx = load("token2022-fee");
+  const p = parseFetchedTransaction(tx);
+  assert.equal(p.transfers.length, 1);
+  const t = p.transfers[0];
+  assert.deepEqual([t.instruction, t.kind, t.decimals], ["4", "token", 5]);
+  assert.deepEqual([t.raw, t.amount, t.feeRaw, t.fee], ["500000000", 5000, "13450000", 134.5]);
+  const byOwner = Object.fromEntries(p.tokenChanges.map((c) => [c.owner, c]));
+  assert.equal(byOwner[t.fromOwner].changeRaw, "-500000000");
+  assert.equal(byOwner[t.toOwner].changeRaw, String(BigInt(t.raw) - BigInt(t.feeRaw)));
+  assert.equal(byOwner[t.toOwner].change, 4865.5);
+
+  // The same instruction from the same signature with RPC encoding "json".
+  tx.transaction.message.instructions[4] = { accounts: [1, 6, 2, 0], data: "5m7XnK6tLsVLybyjnHgxMSfBdq", programIdIndex: 9, stackHeight: 1 };
+  assert.deepEqual(parseFetchedTransaction(tx).transfers, p.transfers);
 });
 
 test("pump.fun buy: the signer's swap is SOL in, the coin out, via pump.fun", () => {

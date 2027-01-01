@@ -39,6 +39,7 @@ Captured with `getSignaturesForAddress` on the program or wallet named, then `ge
 |---|---|---|---|---|
 | `sol-transfer.json` | `4pLRvkZ9zuBUDNHnGUtHYi7f9Qm1Wwaod6H2gCutzsxUx1td6n1x292aDZ65HiYX7kD64VC9ZPeayJKVsk4qU3bo` | 470678583 | legacy | System transfer from an exchange hot wallet |
 | `spl-transfer.json` | `x2nTgvSFFneAKW5W5mHcfMYhzen5o7Lfb1pBmepDQQDJZ4ud2Z7QpDxdYVVTVMDqG2e5TJ1qAA8zGDPAxdpudKR` | 470678784 | legacy | USDC `transferChecked` |
+| `token2022-fee.json` | `WcvF2eFxArpqRJySzDuiP6Xw8BMprWytMpYCxk2ExBt5C1WyxWzDWcCWXW8iKQVYR9AtdQxPE1uu1SMEZvbbhdr` | 409259683 | legacy | Token-2022 `transferCheckedWithFee` from the [Helius example](https://www.helius.dev/docs/rpc/gettransfersbyaddress#token-2022-transfer-fees), captured with finalized `getTransaction` on the public mainnet RPC. Instruction 4 in the test also uses the `json` encoding. |
 | `pump-buy.json` | `2axWwMEc9F41wpeitiAzxfqaByUEQSfX1ghp4AcdFmUXsa69jEYSgRqhhhoUgtMCBGv6sutdAZ6yAfKwKoLXBP1d` | 470680152 | legacy | pump.fun `Buy` |
 | `failed.json` | `5GdMZeap3wrqtCkHRsc9M8UNCaKHD6cm9MoDT2xY39RJg5nW8sQ9inA6hWRCf4hXWgnqsb7Bb6NaYNojTvzGkZP8` | 470679566 | legacy | Failed bot tx touching pump.fun (custom error 6001) |
 | `jupiter-swap-v1.json` | `2JRmPD7aXWeSwvpax5M1MNgUyjJmL6ixxtoQz7osMTBnWSgPC1kCo5cnSKj1sWiZkEQh34dfuucRVYGTtEFj7QpU` | 470679249 | 1 | Jupiter v6 swap routed through PumpSwap, Meteora DLMM, Raydium CLMM |

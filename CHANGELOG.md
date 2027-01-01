@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Fixed
 
+- `transfers` now includes Token-2022 `transferCheckedWithFee` with the gross amount and withheld token fee for parsed and raw instructions.
 - The CLI reports missing or invalid `--rpc` URLs before sending a request.
 
 ## [1.0.2] - 2026-11-17
