@@ -256,7 +256,9 @@ function transfers(instructions, tokenAccounts, labels) {
         ({ source: from, destination: to, lamports } = ix.parsed.info || {});
       } else if (!ix.parsed) {
         const b = dataBytes(ix);
-        if (b && readUintLE(b, 0, 4) === 2n && b.length >= 12) { lamports = readUintLE(b, 4, 8); [from, to] = ix.accounts; }
+        const discriminator = b && readUintLE(b, 0, 4);
+        if (b && b.length >= 12 && discriminator === 2n) { lamports = readUintLE(b, 4, 8); [from, to] = ix.accounts; }
+        else if (b && b.length >= 12 && discriminator === 11n) { lamports = readUintLE(b, 4, 8); [from, , to] = ix.accounts; }
       }
       if (from && to && lamports != null) {
         const raw = BigInt(lamports);

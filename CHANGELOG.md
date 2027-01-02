@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Fixed
 
+- Decode System `transferWithSeed` from raw `json` encoding so it appears in `transfers`, matching the `jsonParsed` entry (#17).
 - `transfers` now includes Token-2022 `transferCheckedWithFee` with the gross amount and withheld token fee for parsed and raw instructions.
 - The CLI reports missing or invalid `--rpc` URLs before sending a request.
 
