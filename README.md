@@ -169,6 +169,11 @@ Bug reports with a mainnet signature are the fastest way to improve the parser�
 
 Extracted from [Blix](https://blixvip.com/trade/). Runs directly against your own RPC with no external service dependencies.
 
+
+## 🔌 Hosted API & Data Feeds
+
+Building a trading bot, dashboard, or AI agent? **[memecoinapi.com](https://memecoinapi.com/?utm_source=github&utm_medium=readme&utm_campaign=solana-tx-parse)** provides 88+ hosted endpoints for Solana, pump.fun, and multi-chain token data (metadata, rug checks, holders, bundles, wallet PnL, trending, live WebSocket & MCP). **[Get an API key →](https://memecoinapi.com/keys?utm_source=github&utm_medium=readme&utm_campaign=solana-tx-parse)**
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
