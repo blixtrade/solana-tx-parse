@@ -67,8 +67,13 @@ export interface Transfer {
   toOwner: string | null;
   mint: string | null;
   decimals: number | null;
+  /** Gross amount sent, before any withheld token fee. */
   amount: number | null;
   raw: string;
+  /** Tokens withheld by Token-2022 transferCheckedWithFee, in display units. */
+  fee?: number | null;
+  /** Exact withheld amount in the token's smallest units. */
+  feeRaw?: string;
   authority: string | null;
   /** "3" for top-level instruction 3, "3.2" for its second inner instruction. */
   instruction: string;
