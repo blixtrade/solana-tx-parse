@@ -340,7 +340,7 @@ The first JSON line is a summary of the response made with `node -e`; the body i
 
 - `npx github:blixvip/solana-tx-parse …` and `npm install github:blixvip/solana-tx-parse`: the repo is not published; the same code was run as `node bin/cli.js` and via package self-reference.
 - `index.d.ts` was not type-checked: no TypeScript compiler is installed and the brief rules out adding a dependency. It was written by hand against the code.
-- No Token-2022 `transferChecked` with transfer fees, no `transferWithSeed`, no Ed25519/secp256k1 precompile signatures, no Memo-only or Metaplex transaction is in the fixtures; those paths are covered by reading, not by a test on real data.
+- No Token-2022 `transferChecked` with transfer fees, no `transferWithSeed`, no Ed25519/secp256k1 precompile signatures, no Memo-only or Metaplex transaction is in the fixtures; those paths are covered by reading, not by a test on real data. Raw `transferWithSeed` decoding (#17) is covered by a hand-built synthetic test, not a captured fixture.
 - Raydium AMM v4, Raydium CPMM, Meteora DAMM v1/v2 and Metaplex labels are verified as IDs, but no captured fixture invokes them.
 - Keyed RPC providers (Helius, QuickNode, …) were not tried; only the public endpoint.
 
